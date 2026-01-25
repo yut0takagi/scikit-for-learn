@@ -4,6 +4,7 @@ import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { AlgorithmGrid } from './components/AlgorithmGrid';
 import { ArticleView } from './components/ArticleView';
+import { colabLinks } from './data/colab';
 import { Footer } from './components/Footer';
 import { algorithmArticles } from './data/articles-md';
 import AboutPage from './pages/About';
@@ -37,7 +38,8 @@ function ArticlePage() {
       </div>
     );
   }
-  return <ArticleView article={article} />;
+  const colabUrl = id ? colabLinks[id] : undefined;
+  return <ArticleView article={article} colabUrl={colabUrl} />;
 }
 
 export default function App() {

@@ -7,6 +7,7 @@ image: https://images.unsplash.com/photo-1499540633125-484965b60031?auto=format&
 difficulty: 上級
 readTime: 10分
 relatedArticles:
+  - linear-regression
   - lars-lasso
   - lasso
 ---

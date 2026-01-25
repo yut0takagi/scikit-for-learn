@@ -7,6 +7,7 @@ image: https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&
 difficulty: 上級
 readTime: 8分
 relatedArticles:
+  - linear-regression
   - lasso
   - least-angle-regression
 ---

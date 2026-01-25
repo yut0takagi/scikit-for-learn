@@ -7,6 +7,7 @@ image: https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&
 difficulty: 上級
 readTime: 10分
 relatedArticles:
+  - linear-regression
   - ridge-regression
   - generalized-linear-models
 ---

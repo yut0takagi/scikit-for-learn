@@ -7,6 +7,7 @@ image: https://images.unsplash.com/photo-1547394765-185e1e68f34e
 difficulty: 中級
 readTime: 12分
 relatedArticles:
+  - linear-regression
   - logistic-regression
   - ridge-regression
 ---
