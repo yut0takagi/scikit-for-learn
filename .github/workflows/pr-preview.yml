@@ -60,7 +60,7 @@ jobs:
       - name: Prepare docs-pr directory
         run: |
           mkdir -p docs-pr/${{ github.sha }}
-          cp -a dist/* docs-pr/${{ github.sha }}/
+          cp -a project/dist/* docs-pr/${{ github.sha }}/
           # SPA fallback for GitHub Pages
           cp -a project/404.html docs-pr/${{ github.sha }}/ || true
           # Disable Jekyll processing

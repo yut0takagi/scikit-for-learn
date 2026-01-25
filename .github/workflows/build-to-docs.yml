@@ -33,7 +33,7 @@ jobs:
         run: |
           rm -rf docs
           mkdir -p docs
-          cp -a dist/* docs/
+          cp -a project/dist/* docs/
           # SPA fallback for GitHub Pages
           cp -a project/404.html docs/ || true
           # Disable Jekyll processing
@@ -44,4 +44,3 @@ jobs:
         with:
           commit_message: "chore(docs): build site to docs [skip ci]"
           file_pattern: docs/**
-
