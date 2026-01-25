@@ -1,0 +1,9 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://scikit-learn.org/stable/
+    about: Check the official scikit-learn docs for algorithm references
+  - name: Ask a question (GitHub Discussions)
+    url: https://github.com/yut0takagi/scikit-for-learn/discussions
+    about: Usage questions or general discussions
+
