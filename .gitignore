@@ -6,6 +6,5 @@ dist
 coverage
 pnpm-lock.yaml
 yarn.lock
-package-lock.json
 .vercel
 netlify.toml
