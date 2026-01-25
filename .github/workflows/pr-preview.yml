@@ -59,20 +59,21 @@ jobs:
           DEPLOY_BASE: "/${{ github.event.repository.name }}/docs-pr/${{ github.sha }}/"
         run: npm run build
 
-      - name: Prepare docs-pr directory
+      - name: Prepare docs-pr directory under docs/
         run: |
-          mkdir -p docs-pr/${{ github.sha }}
-          cp -a project/dist/* docs-pr/${{ github.sha }}/
+          mkdir -p docs/docs-pr/${{ github.sha }}
+          cp -a project/dist/* docs/docs-pr/${{ github.sha }}/
           # SPA fallback for GitHub Pages
-          cp -a project/404.html docs-pr/${{ github.sha }}/ || true
+          cp -a project/404.html docs/docs-pr/${{ github.sha }}/ || true
           # Disable Jekyll processing
-          touch docs-pr/${{ github.sha }}/.nojekyll
+          touch docs/.nojekyll
 
       - name: Commit and push docs-pr
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "chore(docs-pr): preview for PR #${{ github.event.pull_request.number }} @${{ github.sha }} [skip ci]"
-          file_pattern: docs-pr/**
+          file_pattern: docs/**
+          branch: main
 
       - name: Comment preview URL on PR
         uses: actions/github-script@v7
