@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import path from 'node:path'
+import { viteStaticCopy } from 'vite-plugin-static-copy'
 
 const alias: Record<string, string> = {
   'embla-carousel-react@8.6.0': 'embla-carousel-react',
@@ -40,8 +41,33 @@ const alias: Record<string, string> = {
 
 export default defineConfig({
   root: path.resolve(__dirname, 'project'),
-  plugins: [react()],
+  plugins: [
+    react(),
+    viteStaticCopy({
+      targets: [
+        {
+          src: path.resolve(__dirname, 'node_modules/katex/dist/fonts/*'),
+          dest: 'assets/fonts',
+        },
+      ],
+    }),
+  ],
   resolve: { alias },
   server: { open: true },
+  // Use DEPLOY_BASE (e.g. "/<repo>/") when building for GitHub Pages.
+  // Defaults to "/" for local/dev and non-Pages hosting.
+  base: process.env.DEPLOY_BASE || '/',
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          react: ['react', 'react-dom', 'react-router-dom'],
+          katex: ['katex'],
+          hljs: ['highlight.js'],
+          recharts: ['recharts'],
+        },
+      },
+    },
+    chunkSizeWarningLimit: 1000,
+  },
 })
-

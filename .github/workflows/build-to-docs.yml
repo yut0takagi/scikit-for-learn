@@ -1,0 +1,46 @@
+name: Build to docs
+
+on:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build (GitHub Pages base)
+        env:
+          # e.g. "/scikit-for-learn/"; Pages will serve from https://<user>.github.io/<repo>/
+          DEPLOY_BASE: "/${{ github.event.repository.name }}/"
+        run: npm run build
+
+      - name: Prepare docs directory
+        run: |
+          rm -rf docs
+          mkdir -p docs
+          cp -a project/dist/* docs/
+          # SPA fallback for GitHub Pages
+          cp -a project/404.html docs/ || true
+          # Disable Jekyll processing
+          touch docs/.nojekyll
+
+      - name: Commit and push docs
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "chore(docs): build site to docs [skip ci]"
+          file_pattern: docs/**
