@@ -7,6 +7,7 @@ image: https://images.unsplash.com/photo-1529101091764-c3526daf38fe?auto=format&
 difficulty: 中級
 readTime: 9分
 relatedArticles:
+  - linear-regression
   - ridge-regression
   - elastic-net
 ---

@@ -3,7 +3,7 @@ id: generalized-linear-models
 title: 一般化線形モデル（GLM）
 category: regression
 description: 応答分布とリンク関数を指定する回帰。Poisson/Tweedie など。
-image: https://images.unsplash.com/photo-1551281044-c2f9c8a724b6?auto=format&fit=crop&w=1080&q=80
+image: https://images.unsplash.com/photo-1547394765-185e1e68f34e
 difficulty: 中級
 readTime: 12分
 relatedArticles:

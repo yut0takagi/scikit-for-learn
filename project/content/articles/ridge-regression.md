@@ -7,6 +7,7 @@ image: https://images.unsplash.com/photo-1517148815978-75f6acaaf32c?auto=format&
 difficulty: 初級
 readTime: 8分
 relatedArticles:
+  - linear-regression
   - lasso
   - elastic-net
   - logistic-regression
