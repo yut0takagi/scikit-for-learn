@@ -68,6 +68,10 @@ jobs:
           # Disable Jekyll processing
           touch docs/.nojekyll
 
+      - name: Clean workspace build artifacts
+        run: |
+          rm -rf project/dist dist || true
+
       - name: Commit and push docs-pr
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
