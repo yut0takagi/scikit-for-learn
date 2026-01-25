@@ -8,12 +8,14 @@ import { Badge } from './ui/badge';
 import { Button } from './ui/button';
 import { Separator } from './ui/separator';
 import { CodeBlock } from './ui/code-block';
+import { ColabLinkBlock } from './ColabLinkBlock';
 import { Math } from './ui/math';
 import { Article } from '../data/articles';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 
 interface ArticleViewProps {
   article: Article;
+  colabUrl?: string;
 }
 
 const categoryLabels = {
@@ -30,7 +32,7 @@ const difficultyColors = {
   '上級': 'bg-red-100 text-red-700 border-red-200',
 };
 
-export function ArticleView({ article }: ArticleViewProps) {
+export function ArticleView({ article, colabUrl }: ArticleViewProps) {
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
 
   const handleCopyCode = (code: string, id: string) => {
@@ -298,6 +300,14 @@ export function ArticleView({ article }: ArticleViewProps) {
                 </Badge>
               ))}
             </div>
+          </section>
+        )}
+
+        {/* Google Colab へのリンク */}
+        {colabUrl && (
+          <section className="mb-12">
+            <h2 className="text-3xl font-bold text-slate-900 mb-6">実践チュートリアル</h2>
+            <ColabLinkBlock url={colabUrl} />
           </section>
         )}
       </article>
