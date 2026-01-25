@@ -7,6 +7,7 @@ image: https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit
 difficulty: 中級
 readTime: 8分
 relatedArticles:
+  - linear-regression
   - lasso
   - multi-task-elastic-net
 ---
