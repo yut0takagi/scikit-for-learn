@@ -1,0 +1,109 @@
+name: PR Preview
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: write
+
+jobs:
+  build-preview-artifact:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build (relative base for artifact)
+        env:
+          DEPLOY_BASE: ./
+        run: npm run build
+
+      - name: Upload preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-preview-${{ github.sha }}
+          path: dist
+          retention-days: 7
+
+  publish-docs-pr:
+    # Only run on PRs from the same repository (not from forks)
+    if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build (GitHub Pages base under docs-pr/<sha>)
+        env:
+          DEPLOY_BASE: "/${{ github.event.repository.name }}/docs-pr/${{ github.sha }}/"
+        run: npm run build
+
+      - name: Prepare docs-pr directory
+        run: |
+          mkdir -p docs-pr/${{ github.sha }}
+          cp -a dist/* docs-pr/${{ github.sha }}/
+          # SPA fallback for GitHub Pages
+          cp -a project/404.html docs-pr/${{ github.sha }}/ || true
+          # Disable Jekyll processing
+          touch docs-pr/${{ github.sha }}/.nojekyll
+
+      - name: Commit and push docs-pr
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "chore(docs-pr): preview for PR #${{ github.event.pull_request.number }} @${{ github.sha }} [skip ci]"
+          file_pattern: docs-pr/**
+
+      - name: Comment preview URL on PR
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const prNumber = context.payload.pull_request.number;
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const sha = context.sha;
+            const url = `https://${owner}.github.io/${repo}/docs-pr/${sha}/`;
+            const marker = '<!-- pr-preview -->';
+            const body = `${marker}\n🔍 Preview is available:\n\n${url}`;
+
+            // Find existing preview comment
+            const comments = await github.paginate(
+              github.rest.issues.listComments,
+              { owner, repo, issue_number: prNumber, per_page: 100 }
+            );
+            const existing = comments.find(c => c.body && c.body.includes(marker));
+
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner,
+                repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner,
+                repo,
+                issue_number: prNumber,
+                body,
+              });
+            }
