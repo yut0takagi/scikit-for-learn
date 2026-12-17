@@ -27,7 +27,16 @@ scikit-learn の使い方を日本語で学ぶための静的サイトです。V
 
 ## デプロイ
 
-- 任意の静的ホスティングに `dist/` を配置
+main に入ると、次の 2 か所に公開されます。
+
+- https://scikit-for-learn.takachanman.com （Cloud Run）: `deploy.yml` が `Dockerfile` でイメージを作り、`infra/` の Terraform で差し替えます。リポジトリ変数 `DEPLOY_READY` が `true` のときだけ動きます
+- https://yut0takagi.github.io/scikit-for-learn/ （GitHub Pages）: `build-to-docs.yml` が `docs/` に書き出します
+
+手元でコンテナを確かめるときは `docker build -t app . && docker run --rm -p 8080:8080 app` を実行し、http://localhost:8080 を開きます。
+
+ほかの場所に置くとき:
+
+- 任意の静的ホスティングに `project/dist/` を配置
 - GitHub Pages（プロジェクトページ）で配信する場合：
   - `vite.config.ts` の `base` を `'/scikit-for-learn/'` に設定
   - SPA フォールバック用に `404.html` を用意
